@@ -1,13 +1,13 @@
 # 雪球文本与视频向量检索参考项目
 
-完整教程见 [xueqiu_text_video_embedding_tutorial.md](xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.md)。
+完整教程见 [xueqiu_text_video_embedding_tutorial.md](xueqiu_embedding_tutorial_bundle/xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.md)。
 
-交互式学习版：[xueqiu_text_video_embedding_tutorial.ipynb](xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.ipynb)。通过清洗前后对照、视频时间轴、向量几何图、缓存与 FAISS 实验、RAG 上下文和引用，逐步理解现有 Python 函数。默认使用人工数据和离线教学向量；真实 API、视频处理与可选扩展需手动开启。依赖和分词词表准备好后，可从头运行全部单元格；输出写入独立的 `data/notebook_runs/` 目录。
+交互式学习版：[xueqiu_text_video_embedding_tutorial.ipynb](xueqiu_embedding_tutorial_bundle/xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.ipynb)。通过清洗前后对照、视频时间轴、向量几何图、缓存与 FAISS 实验、RAG 上下文和引用，逐步理解现有 Python 函数。默认使用人工数据和离线教学向量；真实 API、视频处理与可选扩展需手动开启。依赖和分词词表准备好后，可从头运行全部单元格；输出写入独立的 `data/notebook_runs/` 目录。
 
 以下命令均在项目目录中执行。若当前位于本 README 所在目录，先运行：
 
 ```bash
-cd xueqiu_rag_project
+cd xueqiu_embedding_tutorial_bundle/xueqiu_rag_project
 ```
 
 安装开发工具后，在编辑器中选择项目的 `.venv/Scripts/python.exe`（Windows）或 `.venv/bin/python`（Linux/macOS）。`dev` 可选依赖包含 Jupyter 内核、pytest 和 Ruff：
