@@ -1,0 +1,25 @@
+[project]
+name = "xueqiu-rag-tutorial"
+version = "0.1.0"
+description = "Text and video retrieval tutorial; OpenAI text embeddings and FAISS"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.13", "faiss-cpu>=1.9", "httpx>=0.28",
+  "langchain-core>=1.0", "langchain-openai>=1.6.3",
+  "langchain-text-splitters>=1.0", "langgraph>=1.0",
+  "numpy>=2.0", "openai>=2.0", "playwright>=1.50",
+  "python-dotenv>=1.0", "tiktoken>=0.9", "yt-dlp>=2026.1",
+]
+
+[project.optional-dependencies]
+native-video = ["google-genai>=3.8"]
+qdrant = ["qdrant-client>=1.15", "langchain-qdrant>=1.1"]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=8.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

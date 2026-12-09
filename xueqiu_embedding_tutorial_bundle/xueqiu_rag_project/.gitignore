@@ -1,0 +1,9 @@
+.env
+AGENTS.md
+PLAN.md
+VALIDATION.md
+.auth/
+.venv/
+data/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,27 @@
+
+digraph ingestion {
+  graph [rankdir=TB, bgcolor="#F8FAFD", pad="0.35", nodesep="0.32", ranksep="0.48",
+         fontname="Noto Sans CJK SC", fontsize=22,
+         labelloc=t, label="雪球文章与视频：两条可追溯的向量化路线"];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=14,
+        color="#CBD5E1", fillcolor="white", fontcolor="#18283B", margin="0.18,0.12"];
+  edge [color="#7A8DA8", arrowsize=0.7, penwidth=1.4];
+  raw [label="正常可访问的雪球页面\n保留 URL、作者与原始时间", fillcolor="#E3EDF9", color="#6B8DB7"];
+  html [label="原始页面 / 正文 HTML"];
+  video [label="原始可播放媒体文件\n保留完整视频与文件哈希"];
+  clean [label="清洗 + 按 tokens 分块\n保留证券代码、数字、单位"];
+  asr [label="音频窗口 → 语音转写\ngpt-transcribe", fillcolor="#E7F2F0"];
+  frames [label="抽样帧 → 画面笔记\nGPT 视觉理解", fillcolor="#E7F2F0"];
+  text [label="文章片段 + 视频的文本表示\n附来源 / 时间范围 / 版本", fillcolor="#E7F2F0", color="#5B998F"];
+  openai [label="OpenAIEmbeddings\ntext-embedding-3-large · 3072 维", fillcolor="#D6ECE7", color="#4C9486"];
+  native [label="可选：实际视频片段 → 原生向量\ngemini-embedding-2", fillcolor="#F0E8F8", color="#A084B8"];
+  indexa [label="独立索引 A\nFAISS + vectors.npy + 文档 + manifest", fillcolor="#D6ECE7", color="#4C9486"];
+  indexb [label="独立索引 B\n原生视频向量 + 视频时间指针", fillcolor="#F0E8F8", color="#A084B8"];
+  raw -> html; raw -> video;
+  html -> clean; clean -> text;
+  video -> asr; video -> frames; asr -> text; frames -> text;
+  text -> openai; openai -> indexa;
+  video -> native; native -> indexb;
+  {rank=same; clean; asr; frames; native;}
+  {rank=same; indexa; indexb;}
+}
