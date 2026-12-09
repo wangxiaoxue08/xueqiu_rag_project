@@ -2,7 +2,7 @@
 
 完整教程见 [xueqiu_text_video_embedding_tutorial.md](xueqiu_embedding_tutorial_bundle/xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.md)。
 
-交互式学习版：[xueqiu_text_video_embedding_tutorial.ipynb](xueqiu_embedding_tutorial_bundle/xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.ipynb)。通过清洗前后对照、视频时间轴、向量几何图、缓存与 FAISS 实验、RAG 上下文和引用，逐步理解现有 Python 函数。默认使用人工数据和离线教学向量；真实 API、视频处理与可选扩展需手动开启。依赖和分词词表准备好后，可从头运行全部单元格；输出写入独立的 `data/notebook_runs/` 目录。
+交互式学习版：[xueqiu_text_video_embedding_tutorial.ipynb](xueqiu_embedding_tutorial_bundle/xueqiu_rag_project/xueqiu_text_video_embedding_tutorial.ipynb)。通过清洗前后对照、视频时间轴、向量几何图、缓存与 FAISS 实验、RAG 上下文和引用，逐步理解本项目中的 Python 函数。默认使用人工数据和离线教学向量；真实 API、视频处理与可选扩展需手动开启。依赖和分词词表准备好后，可从头运行全部单元格；输出写入独立的 `data/notebook_runs/` 目录。
 
 以下命令均在项目目录中执行。若当前位于本 README 所在目录，先运行：
 
@@ -25,7 +25,6 @@ uv run --locked --extra dev --with jupyterlab jupyter lab
 
 OpenAI 路线：文章正文 / 视频转写与画面描述 → `text-embedding-3-large` → FAISS。
 可选原生视频路线：真实视频片段 → `gemini-embedding-2` → 独立 FAISS 索引。
-OpenAI 当前没有公开的原生视频 embedding API；这两个空间不能混用。
 
 ## 安装与离线验证
 
@@ -62,5 +61,5 @@ uv run capture_xueqiu.py "真实雪球URL" --download
 uv run video_to_text.py "自己的视频.mp4" --source-url "真实来源URL" --out data/clean/video.jsonl
 ```
 
-采集器需要你正常登录并选定正文 CSS selector，未承诺稳定的雪球私有 API。
-这里只提供代码，不含真实雪球原文、视频、浏览器会话或密钥。
+采集器需要你正常登录并选定正文 CSS selector，没有使用稳定的雪球私有 API。
+
